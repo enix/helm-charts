@@ -7906,6 +7906,117 @@ entries:
       urls:
         - oci://quay.io/enix/charts/kube-image-keeper:2.3.2-rc.3
       version: 2.3.2-rc.3
+    - annotations:
+        artifacthub.io/changes: |-
+          - description: 'Routing: A new webhook replica is reported ready only once its webhook
+              server accepts connections, so a rollout no longer stops the old replica before
+              the new one can answer (broken since 3.0.0).'
+            kind: fixed
+            links:
+            - name: '#900'
+              url: https://github.com/enix/kube-image-keeper/pull/900
+            - name: '#837'
+              url: https://github.com/enix/kube-image-keeper/issues/837
+          - description: 'Mirroring: An image whose tag the cleanup deleted at the destination
+              is copied again as soon as a pod uses it again, instead of waiting for the next
+              destination pass (broken since 3.0.0).'
+            kind: fixed
+            links:
+            - name: '#883'
+              url: https://github.com/enix/kube-image-keeper/pull/883
+            - name: '#882'
+              url: https://github.com/enix/kube-image-keeper/issues/882
+          - description: 'Observability: The new gauge `kuik_config_last_reload_successful`
+              tells whether a process took the last edit of the global config, or still runs
+              a previous one (broken since 3.0.0).'
+            kind: fixed
+            links:
+            - name: '#896'
+              url: https://github.com/enix/kube-image-keeper/pull/896
+            - name: '#867'
+              url: https://github.com/enix/kube-image-keeper/issues/867
+          - description: 'Observability: The `KuikConfigReloadFailed` alert and the "Config
+              rejected" dashboard panel keep firing while the global config stays refused, instead
+              of resolving after 15 minutes and 1 hour (broken since 3.0.0).'
+            kind: fixed
+            links:
+            - name: '#896'
+              url: https://github.com/enix/kube-image-keeper/pull/896
+            - name: '#867'
+              url: https://github.com/enix/kube-image-keeper/issues/867
+          - description: 'Observability: After a reconciler restart or a leader change, `kuik_mirror_self_checked_timestamp_seconds`
+              is exported from `status.selfChecked` at once, instead of staying absent until
+              a destination pass succeeds (broken since 3.0.0).'
+            kind: fixed
+            links:
+            - name: '#879'
+              url: https://github.com/enix/kube-image-keeper/pull/879
+            - name: '#869'
+              url: https://github.com/enix/kube-image-keeper/issues/869
+          - description: 'Chart: The chart creates a PodDisruptionBudget per process (`maxUnavailable:
+              1`), so a node drain never stops every replica of a process at once; `podDisruptionBudget.enabled:
+              false` turns it off (broken since 3.0.0).'
+            kind: fixed
+            links:
+            - name: '#900'
+              url: https://github.com/enix/kube-image-keeper/pull/900
+            - name: '#837'
+              url: https://github.com/enix/kube-image-keeper/issues/837
+          - description: 'Chart: The webhook follows the root `replicas` of the chart like the
+              other processes, instead of always running 2 pods (broken since 3.0.0).'
+            kind: fixed
+            links:
+            - name: '#899'
+              url: https://github.com/enix/kube-image-keeper/pull/899
+          - description: 'Chart: The install notes no longer call kuik a beta, and link the
+              known limits (broken since 3.0.0).'
+            kind: fixed
+            links:
+            - name: '#890'
+              url: https://github.com/enix/kube-image-keeper/pull/890
+        artifacthub.io/containsSecurityUpdates: "false"
+        artifacthub.io/license: MIT
+        artifacthub.io/links: |
+          - name: Chart Sources
+            url: https://github.com/enix/kube-image-keeper/tree/main/helm/kube-image-keeper
+          - name: Helm Repository
+            url: https://charts.enix.io
+        artifacthub.io/prerelease: "true"
+      apiVersion: v2
+      appVersion: 3.0.1-rc.1
+      created: "2026-11-26T17:22:53.460296975Z"
+      description: The keeper of your images in your cluster!
+      digest: 364f7f9f58935b94e2da31cb7e44a8840cbfc8a1da85996c392ea19c75cfc38a
+      home: https://github.com/enix/kube-image-keeper
+      icon: https://raw.githubusercontent.com/enix/kube-image-keeper/main/docs/assets/logo.svg
+      keywords:
+        - kubernetes
+        - operator
+        - container-images
+        - registry
+        - mirror
+        - webhook
+      kubeVersion: '>=1.30.0-0'
+      maintainers:
+        - email: contact@enix.fr
+          name: Enix
+          url: https://github.com/enixsas
+        - email: paul.laffitte@enix.fr
+          name: Paul Laffitte
+          url: https://github.com/paullaffitte
+        - email: david.donchez@enix.fr
+          name: David Donchez
+          url: https://github.com/donch
+        - email: aurelien.dunand@enix.fr
+          name: Aurélien Dunand
+          url: https://github.com/Tassatux
+      name: kube-image-keeper
+      sources:
+        - https://github.com/enix/kube-image-keeper
+      type: application
+      urls:
+        - oci://quay.io/enix/charts/kube-image-keeper:3.0.1-rc.1
+      version: 3.0.1-rc.1
   kube-packetloss-exporter:
     - apiVersion: v2
       appVersion: v0.7.1
@@ -13454,4 +13565,4 @@ entries:
       urls:
         - oci://quay.io/enix/charts/tsigoat:0.2.0-rc.3
       version: 0.2.0-rc.3
-generated: "2026-11-23T13:58:11.873051064Z"
+generated: "2026-11-26T17:22:53.454760701Z"
