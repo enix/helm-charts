@@ -8017,6 +8017,133 @@ entries:
       urls:
         - oci://quay.io/enix/charts/kube-image-keeper:3.0.1-rc.1
       version: 3.0.1-rc.1
+    - annotations:
+        artifacthub.io/changes: |-
+          - description: 'Routing: `status.pods.tracked`, `status.containers.tracked` and `untouched`
+              of an ImageAlternative or an ImageMirror, and `kuik_routing_containers` and `kuik_routing_pods_tracked`,
+              count only the containers the resource can act on (an entry of its `alternatives`,
+              or for an ImageMirror an image outside `excludeImages` and its own destination),
+              so `rewritten / tracked` reads the share of the covered containers; the numbers
+              drop on upgrade (broken since 3.0.0).'
+            kind: fixed
+            links:
+            - name: '#916'
+              url: https://github.com/enix/kube-image-keeper/pull/916
+            - name: '#864'
+              url: https://github.com/enix/kube-image-keeper/issues/864
+          - description: 'Mirroring: A tag deletion the destination refuses with 401 or 403
+              emits `ImageDeletionFailed` and sets `Ready` `False` with the new reason `RegistryDeleteUnauthorized`,
+              retried within 5 minutes, instead of an event per tag at every pass with `Ready`
+              left `True`; an ImageMirror whose `manage` credential may push but not delete
+              now turns not ready, and alerts on `kuik_resource_not_ready` fire for it (broken
+              since 3.0.0).'
+            kind: fixed
+            links:
+            - name: '#906'
+              url: https://github.com/enix/kube-image-keeper/pull/906
+            - name: '#780'
+              url: https://github.com/enix/kube-image-keeper/issues/780
+          - description: 'Mirroring: An ImageMirror with more failing or drifted images than
+              its list capacity no longer reports fewer of them after a reconciler restart;
+              `status.truncated`, `ListCapacityPressure`, `images.copy.missingSource` and `images.copy.drifted`
+              hold what the status counted until the images left out get a verdict again (broken
+              since 3.0.0).'
+            kind: fixed
+            links:
+            - name: '#878'
+              url: https://github.com/enix/kube-image-keeper/pull/878
+            - name: '#731'
+              url: https://github.com/enix/kube-image-keeper/issues/731
+          - description: 'Observability: `kuik_image_origin_unavailable` and `kuik_image_alternative_unavailable`
+              carry a `state` label (`running`, `standby`, `retained`), so an alert can leave
+              out the retained images; a query that reads them bare or aggregates `without`
+              sees the new label, and a state change replaces the series (broken since 3.0.0).'
+            kind: fixed
+            links:
+            - name: '#905'
+              url: https://github.com/enix/kube-image-keeper/pull/905
+            - name: '#865'
+              url: https://github.com/enix/kube-image-keeper/issues/865
+          - description: 'Observability: The new gauge `kuik_registry_request_interval_seconds`
+              exports the `requestInterval` of each source host, `0` when its requests are not
+              spaced (broken since 3.0.0).'
+            kind: fixed
+            links:
+            - name: '#898'
+              url: https://github.com/enix/kube-image-keeper/pull/898
+            - name: '#870'
+              url: https://github.com/enix/kube-image-keeper/issues/870
+          - description: 'Observability: The new counter `kuik_registry_http_requests_total`
+              counts each HTTP request sent to a source host, by `code` (`2xx`, `3xx`, `4xx`,
+              `5xx`, `429`, `error`), redirects to a CDN left out; `kuik_registry_requests_total`,
+              which counts attempts, is deprecated and will be removed in a later minor release
+              (broken since 3.0.0).'
+            kind: fixed
+            links:
+            - name: '#912'
+              url: https://github.com/enix/kube-image-keeper/pull/912
+          - description: 'Observability: The new counter `kuik_registry_copy_windows_total`
+              counts every copy window of a source host with what became of it: `Copied`, `Failed`,
+              `Busy` (the previous copy still ran) or `Idle` (nothing was ready to copy), so
+              a dashboard can tell whether the copy budget of a host is the bottleneck (broken
+              since 3.0.0).'
+            kind: fixed
+            links:
+            - name: '#908'
+              url: https://github.com/enix/kube-image-keeper/pull/908
+            - name: '#877'
+              url: https://github.com/enix/kube-image-keeper/issues/877
+          - description: 'Observability: The new gauge `kuik_reconcile_failing_items{controller}`
+              counts the objects whose last reconcile returned an error, per controller, cleared
+              by a reconcile without error or the object''s deletion, and `0` from start on
+              every replica (broken since 3.0.0).'
+            kind: fixed
+            links:
+            - name: '#915'
+              url: https://github.com/enix/kube-image-keeper/pull/915
+        artifacthub.io/containsSecurityUpdates: "false"
+        artifacthub.io/license: MIT
+        artifacthub.io/links: |
+          - name: Chart Sources
+            url: https://github.com/enix/kube-image-keeper/tree/main/helm/kube-image-keeper
+          - name: Helm Repository
+            url: https://charts.enix.io
+        artifacthub.io/prerelease: "true"
+      apiVersion: v2
+      appVersion: 3.0.1-rc.2
+      created: "2026-12-02T09:37:09.213967043Z"
+      description: The keeper of your images in your cluster!
+      digest: 680251dd0a1bb2e40855990be88e541774489845960fdd259d8369cc38c3e48d
+      home: https://github.com/enix/kube-image-keeper
+      icon: https://raw.githubusercontent.com/enix/kube-image-keeper/main/docs/assets/logo.svg
+      keywords:
+        - kubernetes
+        - operator
+        - container-images
+        - registry
+        - mirror
+        - webhook
+      kubeVersion: '>=1.30.0-0'
+      maintainers:
+        - email: contact@enix.fr
+          name: Enix
+          url: https://github.com/enixsas
+        - email: paul.laffitte@enix.fr
+          name: Paul Laffitte
+          url: https://github.com/paullaffitte
+        - email: david.donchez@enix.fr
+          name: David Donchez
+          url: https://github.com/donch
+        - email: aurelien.dunand@enix.fr
+          name: Aurélien Dunand
+          url: https://github.com/Tassatux
+      name: kube-image-keeper
+      sources:
+        - https://github.com/enix/kube-image-keeper
+      type: application
+      urls:
+        - oci://quay.io/enix/charts/kube-image-keeper:3.0.1-rc.2
+      version: 3.0.1-rc.2
   kube-packetloss-exporter:
     - apiVersion: v2
       appVersion: v0.7.1
@@ -13682,4 +13809,4 @@ entries:
       urls:
         - oci://quay.io/enix/charts/tsigoat:0.4.0
       version: 0.4.0
-generated: "2026-12-01T20:52:47.925961625Z"
+generated: "2026-12-02T09:37:09.211618466Z"
