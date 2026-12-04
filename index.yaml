@@ -8144,6 +8144,69 @@ entries:
       urls:
         - oci://quay.io/enix/charts/kube-image-keeper:3.0.1-rc.2
       version: 3.0.1-rc.2
+    - annotations:
+        artifacthub.io/changes: |-
+          - description: 'Observability: `kuik_images_checked` carries the verdict in a new
+              `availability` label, and `state` now means what it means on the other image series.'
+            kind: fixed
+            links:
+            - name: '#921'
+              url: https://github.com/enix/kube-image-keeper/pull/921
+          - description: 'Observability: The alerts and the Grafana dashboard use the new metrics
+              and leave the retained images out.'
+            kind: fixed
+            links:
+            - name: '#922'
+              url: https://github.com/enix/kube-image-keeper/pull/922
+          - description: 'Chart: The chart can create an ImageMonitor (`imageMonitor.enabled`,
+              off by default).'
+            kind: fixed
+            links:
+            - name: '#922'
+              url: https://github.com/enix/kube-image-keeper/pull/922
+        artifacthub.io/containsSecurityUpdates: "false"
+        artifacthub.io/license: MIT
+        artifacthub.io/links: |
+          - name: Chart Sources
+            url: https://github.com/enix/kube-image-keeper/tree/main/helm/kube-image-keeper
+          - name: Helm Repository
+            url: https://charts.enix.io
+        artifacthub.io/prerelease: "true"
+      apiVersion: v2
+      appVersion: 3.0.1-rc.3
+      created: "2026-12-04T10:37:46.881551475Z"
+      description: The keeper of your images in your cluster!
+      digest: 5d08fd0eee1bddf15ee5ef3f822ab46830464f772f885bb2deaf94c86dce17cb
+      home: https://github.com/enix/kube-image-keeper
+      icon: https://raw.githubusercontent.com/enix/kube-image-keeper/main/docs/assets/logo.svg
+      keywords:
+        - kubernetes
+        - operator
+        - container-images
+        - registry
+        - mirror
+        - webhook
+      kubeVersion: '>=1.30.0-0'
+      maintainers:
+        - email: contact@enix.fr
+          name: Enix
+          url: https://github.com/enixsas
+        - email: paul.laffitte@enix.fr
+          name: Paul Laffitte
+          url: https://github.com/paullaffitte
+        - email: david.donchez@enix.fr
+          name: David Donchez
+          url: https://github.com/donch
+        - email: aurelien.dunand@enix.fr
+          name: Aurélien Dunand
+          url: https://github.com/Tassatux
+      name: kube-image-keeper
+      sources:
+        - https://github.com/enix/kube-image-keeper
+      type: application
+      urls:
+        - oci://quay.io/enix/charts/kube-image-keeper:3.0.1-rc.3
+      version: 3.0.1-rc.3
   kube-packetloss-exporter:
     - apiVersion: v2
       appVersion: v0.7.1
@@ -13809,4 +13872,4 @@ entries:
       urls:
         - oci://quay.io/enix/charts/tsigoat:0.4.0
       version: 0.4.0
-generated: "2026-12-02T09:37:09.211618466Z"
+generated: "2026-12-04T10:37:46.878437396Z"
