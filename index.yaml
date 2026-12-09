@@ -13582,6 +13582,38 @@ entries:
       urls:
         - oci://quay.io/enix/charts/x509-certificate-exporter:4.2.4
       version: 4.2.4
+    - annotations:
+        artifacthub.io/changes: ''
+        artifacthub.io/containsSecurityUpdates: 'false'
+        artifacthub.io/license: MIT
+        artifacthub.io/links: "- name: Chart Sources\n  url: https://github.com/enix/x509-certificate-exporter/tree/master/deploy/charts/x509-certificate-exporter\n- name: Application Sources\n  url: https://github.com/enix/x509-certificate-exporter\n- name: Helm Repository\n  url: https://charts.enix.io\n- name: Grafana Dashboard\n  url: https://grafana.com/grafana/dashboards/13922\n"
+        artifacthub.io/prerelease: 'false'
+      apiVersion: v2
+      appVersion: 4.2.5
+      created: '2026-12-09T14:28:55.397672988Z'
+      description: A Prometheus exporter for certificates focusing on expiration monitoring
+      digest: fa5bbf1dbf50742b6fb260bbcfa6947c375516d4afdb2f5854f51f9d30b6cb10
+      home: https://github.com/enix/x509-certificate-exporter
+      icon: https://raw.githubusercontent.com/enix/x509-certificate-exporter/refs/heads/main/docs/assets/logo-chart.svg
+      keywords:
+        - prometheus
+        - exporter
+        - certificate
+        - expiration
+      maintainers:
+        - email: contact@enix.fr
+          name: Enix
+          url: https://github.com/enix
+        - email: root@devcat.org
+          name: Thibault Vincent
+          url: https://github.com/npdgm
+      name: x509-certificate-exporter
+      sources:
+        - https://github.com/enix/x509-certificate-exporter
+      type: application
+      urls:
+        - oci://quay.io/enix/charts/x509-certificate-exporter:4.2.5
+      version: 4.2.5
   zfs-exporter:
     - apiVersion: v2
       appVersion: 2.3.12
@@ -13956,4 +13988,4 @@ entries:
       urls:
         - oci://quay.io/enix/charts/tsigoat:0.4.1
       version: 0.4.1
-generated: "2026-12-08T19:07:01.263070356Z"
+generated: "2026-12-09T14:28:55.393618123Z"
