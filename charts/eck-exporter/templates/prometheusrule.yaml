@@ -26,7 +26,7 @@ spec:
       {{- $alertName := printf "Eck%sHealth" $resourceName }}
       {{- $alert := get $.Values.prometheusRules.builtinAlerts $alertName }}
       {{- if $alert.create }}
-        {{- $severities := values $alert.severity | uniq }}
+        {{- $severities := values $alert.severity | uniq | sortAlpha }}
         {{- range $severities }}
           {{- $severity := . }}
           {{- $choices := list }}
@@ -60,7 +60,7 @@ spec:
     {{- $alertName := "EckElasticsearchPhase" }}
     {{- $alert := get $.Values.prometheusRules.builtinAlerts $alertName }}
     {{- if $alert.create }}
-      {{- $severities := values $alert.severity | uniq }}
+      {{- $severities := values $alert.severity | uniq | sortAlpha }}
       {{- range $severities }}
         {{- $severity := . }}
         {{- $choices := list }}
