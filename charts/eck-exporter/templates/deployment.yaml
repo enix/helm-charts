@@ -81,6 +81,10 @@ spec:
         {{- if .Values.autoGoMemLimit.enabled }}
         - --auto-gomemlimit
         {{- with .Values.autoGoMemLimit.ratio }}
+        {{- $ratio := float64 . }}
+        {{- if or (ne $ratio $ratio) (le $ratio 0.0) (gt $ratio 1.0) }}
+        {{- fail (printf "autoGoMemLimit.ratio must be greater than 0 and less than or equal to 1, got: %v" .) }}
+        {{- end }}
         - --auto-gomemlimit-ratio={{ . }}
         {{- end }}
         {{- end }}
