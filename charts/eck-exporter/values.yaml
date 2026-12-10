@@ -311,12 +311,16 @@ podSecurityContext: {}
 # -- SecurityContext for the kube-state-metrics container
 # @default -- see `values.yaml`
 securityContext:
+  runAsNonRoot: true
   runAsUser: 65534
   runAsGroup: 65534
   readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
   capabilities:
     drop:
       - ALL
+  seccompProfile:
+    type: RuntimeDefault
 
 # -- PriorityClassName for the kube-state-metrics Pod
 priorityClassName: ""
