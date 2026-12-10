@@ -1,5 +1,5 @@
-version: 1.14.0
-appVersion: "2.20.0"
+version: 1.15.0
+appVersion: "2.21.0"
 annotations:
   artifacthub.io/prerelease: "false"
   artifacthub.io/license: MIT
@@ -13,7 +13,21 @@ annotations:
   # https://artifacthub.io/docs/topics/annotations/helm/
   artifacthub.io/changes: |
     - kind: changed
-      description: "Bump kube-state-metrics to version 2.20.0"
+      description: "Bump kube-state-metrics to version 2.21.0"
+    - kind: changed
+      description: "Reject autoGoMemLimit.ratio values outside (0, 1], which kube-state-metrics now refuses at startup"
+    - kind: changed
+      description: "Default container securityContext complies with the restricted Pod Security Standard"
+    - kind: fixed
+      description: "ClusterRoleBinding now targets the ServiceAccount set in serviceAccount.name"
+    - kind: fixed
+      description: "PodMonitor is no longer skipped when service.create is false"
+    - kind: fixed
+      description: "Alert annotations show the object namespace when honorLabels is enabled"
+    - kind: fixed
+      description: "PrometheusRule alerts are rendered in a stable order"
+    - kind: removed
+      description: "kubeVersion value and legacy API versions for Kubernetes < 1.17"
   artifacthub.io/containsSecurityUpdates: "true"
 
 apiVersion: v2

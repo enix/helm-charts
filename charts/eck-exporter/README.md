@@ -1,6 +1,6 @@
 # 🫧 ECK Exporter
 
-![Version: 1.12.0](https://img.shields.io/badge/Version-1.12.0-informational?style=flat-square) ![AppVersion: 2.18.0](https://img.shields.io/badge/AppVersion-2.18.0-informational?style=flat-square)
+![Version: 1.15.0](https://img.shields.io/badge/Version-1.15.0-informational?style=flat-square) ![AppVersion: 2.21.0](https://img.shields.io/badge/AppVersion-2.21.0-informational?style=flat-square)
 [![Brought by Enix](https://img.shields.io/badge/Brought%20to%20you%20by-ENIX-%23377dff?labelColor=888&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAQAAAC1QeVaAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBAkQIg/iouK/AAABZ0lEQVQY0yXBPU8TYQDA8f/zcu1RSDltKliD0BKNECYZmpjgIAOLiYtubn4EJxI/AImzg3E1+AGcYDIMJA7lxQQQQRAiSSFG2l457+655x4Gfz8B45zwipWJ8rPCQ0g3+p9Pj+AlHxHjnLHAbvPW2+GmLoBN+9/+vNlfGeU2Auokd8Y+VeYk/zk6O2fP9fcO8hGpN/TUbxpiUhJiEorTgy+6hUlU5N1flK+9oIJHiKNCkb5wMyOFw3V9o+zN69o0Exg6ePh4/GKr6s0H72Tc67YsdXbZ5gENNjmigaXbMj0tzEWrZNtqigva5NxjhFP6Wfw1N1pjqpFaZQ7FAY6An6zxTzHs0BGqY/NQSnxSBD6WkDRTf3O0wG2Ztl/7jaQEnGNxZMdy2yET/B2xfGlDagQE1OgRRvL93UOHqhLnesPKqJ4NxLLn2unJgVka/HBpbiIARlHFq1n/cWlMZMne1ZfyD5M/Aa4BiyGSwP4Jl3UAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjAtMDQtMDlUMTQ6MzQ6MTUrMDI6MDDBq8/nAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDIwLTA0LTA5VDE0OjM0OjE1KzAyOjAwsPZ3WwAAAABJRU5ErkJggg==)](https://enix.io)
 
 A Prometheus exporter for [Elastic Cloud on Kubernetes (ECK)](https://github.com/elastic/cloud-on-k8s), built using [kube-state-metrics](https://github.com/kubernetes/kube-state-metrics) and a custom configuration.
@@ -58,7 +58,7 @@ Shipped with Prometheus alerts:
 
 It only takes one command and no configuration to install if you're running prometheus-operator (kube-prometheus-stack).
 ```console
-$ helm --namespace elastic-system install eck-exporter oci://quay.io/enix/charts/eck-exporter --version 1.12.0
+$ helm --namespace elastic-system install eck-exporter oci://quay.io/enix/charts/eck-exporter --version 1.15.0
 ```
 
 If installation failed or you can't get new metrics in Prometheus, please review [Chart values](#⚙️-values).
@@ -113,7 +113,7 @@ Great question... To be answered when the need arises 😅
 | eckResources.elasticmapsservers | bool | `true` | Whether to produce metrics for ECK's ElasticMapsServer objects or not |
 | eckResources.enterprisesearches | bool | `true` | Whether to produce metrics for ECK's EnterpriseSearch objects or not |
 | eckResources.logstashes | bool | `true` | Whether to produce metrics for ECK's Logstash objects or not |
-| prometheusRules.create | bool | `true` | Should a PrometheusRule object be installed to alert on certificate expiration. For prometheus-operator (kube-prometheus) users. |
+| prometheusRules.create | bool | `true` | Should a PrometheusRule object be installed to alert on ECK resources health and reconciliation. For prometheus-operator (kube-prometheus-stack) users. |
 | prometheusRules.extraLabels | object | `{}` | Additional labels to add to PrometheusRule objects |
 | prometheusRules.alertExtraLabels | object | `{}` | Additional labels to add to PrometheusRule rules |
 | prometheusRules.alertExtraAnnotations | object | `{}` | Additional annotations to add to PrometheusRule rules |
@@ -222,9 +222,9 @@ Great question... To be answered when the need arises 😅
 | serviceMonitor.metricRelabelings | list | `[]` | Metric relabel config for the ServiceMonitor |
 | serviceMonitor.extraParameters | object | `{}` | Any extra parameter to be added to the endpoint configured in the ServiceMonitor |
 | podMonitor.create | bool | `false` | Should a PodMonitor object be installed to scrape this exporter. For prometheus-operator (kube-prometheus-stack) users. |
-| podMonitor.selfMonitor | bool | `false` | Also scrape internal metrics of kube-state-metrics on it's telemetry endpoint |
+| podMonitor.selfMonitor | bool | `false` | Also scrape internal metrics of kube-state-metrics on its telemetry endpoint |
 | podMonitor.namespace | string | `""` | Optional namespace in which to create the PodMonitor. Could be where prometheus-operator is running. |
-| podMonitor.jobLabel | string | `""` | Optional name of the label on the target Service to use as the job name in Prometheus |
+| podMonitor.jobLabel | string | `""` | Optional name of the label on the target Pod to use as the job name in Prometheus |
 | podMonitor.interval | string | `"30s"` | Endpoint scrape interval set in the PodMonitor. Warning: increasing this will require changes in built-in alerts settings for averaging! Make sure you understand how `avg_over_time` is used. |
 | podMonitor.scrapeTimeout | string | `"20s"` | Endpoint scrape timeout set in the PodMonitor |
 | podMonitor.honorLabels | bool | `false` | Whether to honor metrics labels or not |
@@ -240,7 +240,7 @@ Great question... To be answered when the need arises 😅
 | image.pullPolicy | string | `"IfNotPresent"` | kube-state-metrics image pull policy |
 | env | list | see `values.yaml` | kube-state-metrics environment variables |
 | autoGoMemLimit.enabled | bool | `true` | automatically set GOMEMLIMIT to match container or system memory limit (experimental in kube-state-metrics) |
-| autoGoMemLimit.ratio | string | `""` | the ratio of reserved GOMEMLIMIT memory to the detected maximum container or system memory (kube-state-metrics should default to 0.9) |
+| autoGoMemLimit.ratio | string | `""` | the ratio of reserved GOMEMLIMIT memory to the detected maximum container or system memory. Must be greater than 0 and less than or equal to 1. Leave empty for the kube-state-metrics default (0.9) |
 | resources | object | see `values.yaml` | ResourceRequirements for the kube-state-metrics container |
 | extraLabels | object | `{}` | Additional labels added to all chart objects |
 | podExtraLabels | object | `{}` | Additional labels added to all Pods |
@@ -258,7 +258,7 @@ Great question... To be answered when the need arises 😅
 | rbac.create | bool | `true` | Whether to create and use RBAC resources or not |
 | serviceAccount.create | bool | `true` | Whether a ServiceAccount should be created or not |
 | serviceAccount.annotations | object | `{}` | Annotations added to the ServiceAccount if created |
-| serviceAccount.name | string | `""` | Name of the ServiceAccount for the ServiceAccount (required if `rbac.create=false`) |
+| serviceAccount.name | string | `""` | Name of the ServiceAccount to use. If not set and `create` is true, a name is generated using the fullname template. If not set and `create` is false, the `default` ServiceAccount is used. |
 | serviceAccount.automountServiceAccountToken | bool | `true` | Whether to automount the ServiceAccount token or not |
 | podSecurityContext | object | `{}` | SecurityContext for the kube-state-metrics Pod |
 | securityContext | object | see `values.yaml` | SecurityContext for the kube-state-metrics container |
@@ -270,7 +270,6 @@ Great question... To be answered when the need arises 😅
 | extraDeployVerbatim | list | `[]` | Same as `extraDeploy` but objects won't go through the templating engine |
 | nameOverride | string | `""` | Partially override eck-exporter.fullname template (will prepend the release name) |
 | fullnameOverride | string | `""` | Fully override eck-exporter.fullname template |
-| kubeVersion | string | `""` | Override Kubernetes version detection ; usefull with "helm template" |
 
 ----------------------------------------------
 Autogenerated from chart metadata using [helm-docs v1.14.2](https://github.com/norwoodj/helm-docs/releases/v1.14.2)
