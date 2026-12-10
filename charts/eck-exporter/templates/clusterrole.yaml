@@ -1,5 +1,5 @@
 {{- if .Values.rbac.create }}
-apiVersion: {{ include "capabilities.rbac.apiVersion" . }}
+apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
   name: {{ include "eck-exporter.fullname" . }}

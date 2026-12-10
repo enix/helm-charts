@@ -1,4 +1,4 @@
-apiVersion: {{ include "capabilities.deployment.apiVersion" . }}
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ include "eck-exporter.fullname" . }}

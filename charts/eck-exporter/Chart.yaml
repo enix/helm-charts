@@ -19,6 +19,7 @@ annotations:
 apiVersion: v2
 name: eck-exporter
 type: application
+kubeVersion: ">=1.17.0-0"
 description: A Prometheus exporter for the ECK operator custom resources. Based on kube-state-metrics.
 keywords:
   - Prometheus
