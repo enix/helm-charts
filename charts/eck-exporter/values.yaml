@@ -25,7 +25,7 @@ eckResources:
   logstashes: true
 
 prometheusRules:
-  # -- Should a PrometheusRule object be installed to alert on certificate expiration. For prometheus-operator (kube-prometheus) users.
+  # -- Should a PrometheusRule object be installed to alert on ECK resources health and reconciliation. For prometheus-operator (kube-prometheus-stack) users.
   create: true
   # -- Additional labels to add to PrometheusRule objects
   extraLabels: {}
@@ -189,11 +189,11 @@ serviceMonitor:
 podMonitor:
   # -- Should a PodMonitor object be installed to scrape this exporter. For prometheus-operator (kube-prometheus-stack) users.
   create: false
-  # -- Also scrape internal metrics of kube-state-metrics on it's telemetry endpoint
+  # -- Also scrape internal metrics of kube-state-metrics on its telemetry endpoint
   selfMonitor: false
   # -- Optional namespace in which to create the PodMonitor. Could be where prometheus-operator is running.
   namespace: ""
-  # -- Optional name of the label on the target Service to use as the job name in Prometheus
+  # -- Optional name of the label on the target Pod to use as the job name in Prometheus
   jobLabel: ""
   # -- Endpoint scrape interval set in the PodMonitor. Warning: increasing this will require changes in built-in alerts settings for averaging! Make sure you understand how `avg_over_time` is used.
   interval: 30s
@@ -255,7 +255,7 @@ podExtraLabels: {}
 
 # -- Annotations added to all Pods
 podAnnotations: {}
-#  prometheus.io/port: "9793"
+#  prometheus.io/port: "8080"
 #  prometheus.io/scrape: "true"
 
 # -- TCP port to expose ECK metrics on
@@ -300,7 +300,7 @@ serviceAccount:
   create: true
   # -- Annotations added to the ServiceAccount if created
   annotations: {}
-  # -- Name of the ServiceAccount for the ServiceAccount (required if `rbac.create=false`)
+  # -- Name of the ServiceAccount to use. If not set and `create` is true, a name is generated using the fullname template. If not set and `create` is false, the `default` ServiceAccount is used.
   name: ""
   # -- Whether to automount the ServiceAccount token or not
   automountServiceAccountToken: true
