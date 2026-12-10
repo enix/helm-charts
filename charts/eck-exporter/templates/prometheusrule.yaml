@@ -1,5 +1,10 @@
 {{- if .Values.prometheusRules.create }}
 {{- $rulePrefix:= .Values.prometheusRules.rulePrefix }}
+{{- /*
+  Alert template rendering the ECK object as "namespace/name". Its namespace label is renamed
+  to exported_namespace by Prometheus, unless honorLabels is enabled on the scrape endpoint.
+*/}}
+{{- $object := "{{ or $labels.exported_namespace $labels.namespace }}/{{ $labels.name }}" }}
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
@@ -45,8 +50,8 @@ spec:
               {{- toYaml $.Values.prometheusRules.alertExtraLabels | nindent 8 }}
             {{- end }}
       annotations:
-        summary: 'Health is {{ "{{" }} $labels.health {{ "}}" }} for {{ $resourceName }}: {{ "{{" }} $labels.exported_namespace {{ "}}" }}/{{ "{{" }} $labels.name {{ "}}" }}'
-        description: 'For the last {{ $alert.for }}, the {{ $alert.averageInterval }} average health status for {{ $resourceName }} object "{{ "{{" }} $labels.exported_namespace {{ "}}" }}/{{ "{{" }} $labels.name {{ "}}" }}" was one of: {{ join ", " $choices }}. At the time of firing this alert it was: {{ "{{" }} $labels.health {{ "}}" }}.'
+        summary: 'Health is {{ "{{" }} $labels.health {{ "}}" }} for {{ $resourceName }}: {{ $object }}'
+        description: 'For the last {{ $alert.for }}, the {{ $alert.averageInterval }} average health status for {{ $resourceName }} object "{{ $object }}" was one of: {{ join ", " $choices }}. At the time of firing this alert it was: {{ "{{" }} $labels.health {{ "}}" }}.'
             {{- if $.Values.prometheusRules.alertExtraAnnotations }}
               {{- toYaml $.Values.prometheusRules.alertExtraAnnotations | nindent 8 }}
             {{- end }}
@@ -92,8 +97,8 @@ spec:
             {{- toYaml $.Values.prometheusRules.alertExtraLabels | nindent 8 }}
           {{- end }}
       annotations:
-        summary: 'Phase is not Ready for Elasticsearch: {{ "{{" }} $labels.exported_namespace {{ "}}" }}/{{ "{{" }} $labels.name {{ "}}" }}'
-        description: 'For the last {{ $alert.for }}, the {{ $alert.averageInterval }} average phase for Elasticsearch object "{{ "{{" }} $labels.exported_namespace {{ "}}" }}/{{ "{{" }} $labels.name {{ "}}" }}" was one of: {{ join ", " $choices }}.'
+        summary: 'Phase is not Ready for Elasticsearch: {{ $object }}'
+        description: 'For the last {{ $alert.for }}, the {{ $alert.averageInterval }} average phase for Elasticsearch object "{{ $object }}" was one of: {{ join ", " $choices }}.'
           {{- if $.Values.prometheusRules.alertExtraAnnotations }}
             {{- toYaml $.Values.prometheusRules.alertExtraAnnotations | nindent 8 }}
           {{- end }}
@@ -115,8 +120,8 @@ spec:
         {{- toYaml $.Values.prometheusRules.alertExtraLabels | nindent 8 }}
       {{- end }}
       annotations:
-        summary: 'Operator cannot connect to Elasticsearch: {{ "{{" }} $labels.exported_namespace {{ "}}" }}/{{ "{{" }} $labels.name {{ "}}" }}'
-        description: 'For the last {{ $alert.for }}, the operator reportedly could not connect on a {{ $alert.averageInterval }} average to Elasticsearch cluster "{{ "{{" }} $labels.exported_namespace {{ "}}" }}/{{ "{{" }} $labels.name {{ "}}" }}".'
+        summary: 'Operator cannot connect to Elasticsearch: {{ $object }}'
+        description: 'For the last {{ $alert.for }}, the operator reportedly could not connect on a {{ $alert.averageInterval }} average to Elasticsearch cluster "{{ $object }}".'
       {{- if $.Values.prometheusRules.alertExtraAnnotations }}
         {{- toYaml $.Values.prometheusRules.alertExtraAnnotations | nindent 8 }}
       {{- end }}
@@ -136,8 +141,8 @@ spec:
         {{- toYaml $.Values.prometheusRules.alertExtraLabels | nindent 8 }}
       {{- end }}
       annotations:
-        summary: 'Reconciliation is lagging for Elasticsearch: {{ "{{" }} $labels.exported_namespace {{ "}}" }}/{{ "{{" }} $labels.name {{ "}}" }}'
-        description: 'For the last {{ $alert.for }}, the condition ReconciliationComplete was not met on a {{ $alert.averageInterval }} average for Elasticsearch cluster "{{ "{{" }} $labels.exported_namespace {{ "}}" }}/{{ "{{" }} $labels.name {{ "}}" }}".'
+        summary: 'Reconciliation is lagging for Elasticsearch: {{ $object }}'
+        description: 'For the last {{ $alert.for }}, the condition ReconciliationComplete was not met on a {{ $alert.averageInterval }} average for Elasticsearch cluster "{{ $object }}".'
       {{- if $.Values.prometheusRules.alertExtraAnnotations }}
         {{- toYaml $.Values.prometheusRules.alertExtraAnnotations | nindent 8 }}
       {{- end }}
@@ -157,8 +162,8 @@ spec:
         {{- toYaml $.Values.prometheusRules.alertExtraLabels | nindent 8 }}
       {{- end }}
       annotations:
-        summary: 'Upgrade is lagging for Elasticsearch: {{ "{{" }} $labels.exported_namespace {{ "}}" }}/{{ "{{" }} $labels.name {{ "}}" }}'
-        description: 'For the last {{ $alert.for }}, the condition RunningDesiredVersion was not met on a {{ $alert.averageInterval }} average for Elasticsearch cluster "{{ "{{" }} $labels.exported_namespace {{ "}}" }}/{{ "{{" }} $labels.name {{ "}}" }}".'
+        summary: 'Upgrade is lagging for Elasticsearch: {{ $object }}'
+        description: 'For the last {{ $alert.for }}, the condition RunningDesiredVersion was not met on a {{ $alert.averageInterval }} average for Elasticsearch cluster "{{ $object }}".'
       {{- if $.Values.prometheusRules.alertExtraAnnotations }}
         {{- toYaml $.Values.prometheusRules.alertExtraAnnotations | nindent 8 }}
       {{- end }}
@@ -178,8 +183,8 @@ spec:
         {{- toYaml $.Values.prometheusRules.alertExtraLabels | nindent 8 }}
       {{- end }}
       annotations:
-        summary: 'Configuration propagation is lagging for Elasticsearch: {{ "{{" }} $labels.exported_namespace {{ "}}" }}/{{ "{{" }} $labels.name {{ "}}" }}'
-        description: 'For the last {{ $alert.for }}, phase ApplyingChanges was active on a {{ $alert.averageInterval }} average for Elasticsearch cluster "{{ "{{" }} $labels.exported_namespace {{ "}}" }}/{{ "{{" }} $labels.name {{ "}}" }}".'
+        summary: 'Configuration propagation is lagging for Elasticsearch: {{ $object }}'
+        description: 'For the last {{ $alert.for }}, phase ApplyingChanges was active on a {{ $alert.averageInterval }} average for Elasticsearch cluster "{{ $object }}".'
       {{- if $.Values.prometheusRules.alertExtraAnnotations }}
         {{- toYaml $.Values.prometheusRules.alertExtraAnnotations | nindent 8 }}
       {{- end }}
@@ -199,8 +204,8 @@ spec:
         {{- toYaml $.Values.prometheusRules.alertExtraLabels | nindent 8 }}
       {{- end }}
       annotations:
-        summary: 'Data migrations are lagging for Elasticsearch: {{ "{{" }} $labels.exported_namespace {{ "}}" }}/{{ "{{" }} $labels.name {{ "}}" }}'
-        description: 'For the last {{ $alert.for }}, phase MigratingData was active on a {{ $alert.averageInterval }} average for Elasticsearch cluster "{{ "{{" }} $labels.exported_namespace {{ "}}" }}/{{ "{{" }} $labels.name {{ "}}" }}".'
+        summary: 'Data migrations are lagging for Elasticsearch: {{ $object }}'
+        description: 'For the last {{ $alert.for }}, phase MigratingData was active on a {{ $alert.averageInterval }} average for Elasticsearch cluster "{{ $object }}".'
       {{- if $.Values.prometheusRules.alertExtraAnnotations }}
         {{- toYaml $.Values.prometheusRules.alertExtraAnnotations | nindent 8 }}
       {{- end }}
