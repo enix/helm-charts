@@ -11,6 +11,6 @@ roleRef:
   name: {{ include "eck-exporter.fullname" . }}
 subjects:
   - kind: ServiceAccount
-    name: {{ include "eck-exporter.fullname" . }}
+    name: {{ include "eck-exporter.serviceAccountName" . }}
     namespace: {{ .Release.Namespace }}
 {{- end }}
