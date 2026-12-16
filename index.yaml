@@ -9699,6 +9699,45 @@ entries:
       urls:
         - oci://quay.io/enix/charts/tsigoat:0.1.0
       version: 0.1.0
+    - annotations:
+        artifacthub.io/license: MIT
+        artifacthub.io/links: |
+          - name: Chart Sources
+            url: https://github.com/enix/tsigoat/tree/main/chart
+          - name: Application Sources
+            url: https://github.com/enix/tsigoat
+          - name: Documentation
+            url: https://github.com/enix/tsigoat/tree/main/docs
+        artifacthub.io/prerelease: "false"
+      apiVersion: v2
+      appVersion: 0.5.0
+      created: "2026-12-16T16:37:53.924513831Z"
+      description: An RFC 2136 to DNS provider API proxy, authenticated with TSIG
+      digest: 90f2f29d40815af667531baf6e588294d1dc574c5fac1b844f32f4d48423956b
+      home: https://github.com/enix/tsigoat
+      icon: https://raw.githubusercontent.com/enix/tsigoat/main/docs/assets/app-ink.svg
+      keywords:
+        - dns
+        - rfc2136
+        - tsig
+        - acme
+        - cert-manager
+        - powerdns
+      kubeVersion: '>=1.26.0-0'
+      maintainers:
+        - email: contact@enix.fr
+          name: Enix
+          url: https://github.com/enix
+        - email: root@devcat.org
+          name: Thibault Vincent
+          url: https://github.com/npdgm
+      name: tsigoat
+      sources:
+        - https://github.com/enix/tsigoat
+      type: application
+      urls:
+        - oci://quay.io/enix/charts/tsigoat:0.5.0
+      version: 0.5.0
   x509-certificate-exporter:
     - annotations:
         artifacthub.io/changes: ""
@@ -14150,4 +14189,4 @@ entries:
       urls:
         - https://github.com/enix/helm-charts/releases/download/zfs-exporter-1.1.0/zfs-exporter-1.1.0.tgz
       version: 1.1.0
-generated: "2026-12-16T09:28:34.698763947Z"
+generated: "2026-12-16T16:37:53.921865543Z"
