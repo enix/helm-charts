@@ -8309,6 +8309,39 @@ entries:
       urls:
         - https://github.com/enix/helm-charts/releases/download/kube-image-keeper-1.0.0/kube-image-keeper-1.0.0.tgz
       version: 1.0.0
+    - annotations:
+        artifacthub.io/changes: ""
+        artifacthub.io/containsSecurityUpdates: "false"
+        artifacthub.io/license: MIT
+        artifacthub.io/links: |
+          - name: Chart Sources
+            url: https://github.com/enix/kube-image-keeper/tree/main/helm/kube-image-keeper
+          - name: Helm Repository
+            url: https://charts.enix.io
+        artifacthub.io/prerelease: "false"
+      apiVersion: v2
+      appVersion: 2.3.2
+      created: "2026-12-16T09:28:34.699488978Z"
+      description: The keeper of your images in your cluster!
+      digest: 8cb2aee9a16bc207edcfbe006b962b27d4d285a0d4720e6d071bdb202d7b07f8
+      home: https://github.com/enix/kube-image-keeper
+      maintainers:
+        - email: contact@enix.fr
+          name: Enix
+          url: https://github.com/enixsas
+        - email: paul.laffitte@enix.fr
+          name: Paul Laffitte
+          url: https://github.com/paullaffitte
+        - email: david.donchez@enix.fr
+          name: David Donchez
+          url: https://github.com/donch
+      name: kube-image-keeper
+      sources:
+        - https://github.com/enix/kube-image-keeper
+      type: application
+      urls:
+        - oci://quay.io/enix/charts/kube-image-keeper:2.3.2
+      version: 2.3.2
   kube-packetloss-exporter:
     - apiVersion: v2
       appVersion: v0.7.1
@@ -14117,4 +14150,4 @@ entries:
       urls:
         - https://github.com/enix/helm-charts/releases/download/zfs-exporter-1.1.0/zfs-exporter-1.1.0.tgz
       version: 1.1.0
-generated: "2026-12-10T15:44:50.356116318Z"
+generated: "2026-12-16T09:28:34.698763947Z"
